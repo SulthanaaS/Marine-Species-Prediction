@@ -1,0 +1,81 @@
+project:
+  name: kerala_fisheries_ml
+  random_state: 42
+
+data:
+  path: data/raw/kerala_fisheries_environment_FINANCIAL_QUARTERS.csv
+  target: landing_mt
+  record_type_column: record_type
+  financial_year_column: financial_year
+  quarter_column: financial_quarter
+  district_column: district
+  species_column: species
+  ipf_label: IPF_ESTIMATED
+  observed_label: OBSERVED
+
+split:
+  ipf_train_start: 2013
+  ipf_train_end: 2023
+  validation_year: 2024
+  test_year: 2025
+  test_quarters: [1, 2, 3]
+
+features:
+  categorical:
+    - district
+    - species
+    - financial_quarter
+  environmental:
+    - env_temperature_c
+    - env_salinity_psu
+    - env_dissolved_oxygen_mg_l
+    - env_chlorophyll_a_mg_m3
+    - env_nitrate_mmol_m3
+    - env_phosphate_mmol_m3
+    - env_ph_total_scale
+    - env_current_speed_m_s
+  # Metadata/audit columns are deliberately not model features.
+  exclude_from_features:
+    - source
+    - source_audit_status
+    - margin_difference_mt
+    - method_notes
+    - environment_match_status
+    - env_n_grid_cells
+    - env_zone_method
+    - env_min_months_in_quarter
+    - env_grid_distance_max_km
+
+preprocessing:
+  numeric_imputer: median
+  one_hot_handle_unknown: ignore
+
+feature_selection:
+  enabled: true
+  min_mae_improvement_mt: 1.0
+  max_features: 8
+  # Fixed estimator settings used only for selection.
+  xgb_n_estimators: 300
+  xgb_learning_rate: 0.05
+  xgb_max_depth: 3
+
+tuning:
+  enabled: true
+  n_trials: 30
+  timeout_seconds: null
+
+models:
+  - XGBoost
+  - CatBoost
+  - LightGBM
+
+explainability:
+  enabled: true
+  sample_size: 300
+  max_display: 20
+
+paths:
+  artifacts: artifacts
+  logs: logs
+  evaluation: reports/evaluation
+  figures: reports/figures

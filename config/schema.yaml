@@ -1,0 +1,11 @@
+district: Kollam
+species: Oil sardine
+financial_quarter: 2
+env_temperature_c: 28.5
+env_salinity_psu: 34.2
+env_dissolved_oxygen_mg_l: 6.4
+env_chlorophyll_a_mg_m3: 1.2
+env_nitrate_mmol_m3: 0.23
+env_phosphate_mmol_m3: 0.15
+env_ph_total_scale: 8.02
+env_current_speed_m_s: 0.15
