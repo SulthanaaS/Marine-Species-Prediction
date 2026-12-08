@@ -30,7 +30,6 @@ The project integrates fisheries landing records with environmental datasets to 
 | Temporal | Cyclical Month Encoding |
 | Spatial | District |
 
-Landing quantities and original species labels are excluded from the model inputs to prevent target leakage.
 
 ## Machine Learning Workflow
 
