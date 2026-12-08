@@ -19,20 +19,6 @@ The project integrates fisheries landing records with environmental datasets to 
 - **Study Area:** Nine coastal districts of Kerala, India
 - **Temporal Coverage:** 36 months
 - **Original Dataset:** 3,240 records
-- **Processed Dataset:** 324 district-month observations
-- **Number of Input Features:** 24
-- **Problem Type:** Multiclass Classification
-- **Target Variable:** Dominant Species
-
-### Target Species
-
-| Species | Number of Observations |
-|---|---:|
-| Oil Sardine | 151 |
-| Mackerel | 64 |
-| Penaeid Prawn | 49 |
-| Anchovies | 45 |
-| Cephalopods | 15 |
 
 ### Environmental Parameters
 
