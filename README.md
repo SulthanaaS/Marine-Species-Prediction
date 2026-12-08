@@ -31,17 +31,3 @@ The project integrates fisheries landing records with environmental datasets to 
 | Spatial | District |
 
 
-## Machine Learning Workflow
-
-```mermaid
-flowchart TD
-    A[Raw Data] --> B[Data Ingestion]
-    B --> C[Data Validation]
-    C --> D[Data Preprocessing]
-    D --> E[Target Construction]
-    E --> F[Feature Engineering]
-    F --> G[Chronological Train-Test Split]
-    G --> H[Hyperparameter Optimization]
-    H --> I[Model Training]
-    I --> J[Model Evaluation]
-    J --> K[Model Serialization]
